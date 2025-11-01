@@ -1,0 +1,918 @@
+/*
+================================================================
+PANDUAN KUSTOMISASI (styles.css)
+================================================================
+1.  Ganti Palet Warna: 
+    Ubah nilai hex (#) di bawah :root.
+    --hero-bg-color: Warna latar hero (cokelat tua).
+    --color-primary: Warna utama (cokelat muda).
+    --color-secondary: Warna aksen (emas/peach).
+    --color-background: Warna latar global (krem).
+
+2.  Ganti Font:
+    Ubah nilai 'font-family' di bawah :root.
+
+3.  Ganti Foto Anak di Hero:
+    Buka index.html dan cari `.hero-child-photo`.
+================================================================
+*/
+
+/* 1. Pengaturan Global dan Variabel */
+:root {
+    /* Palet Warna (BARU - Tema Cokelat & Emas) */
+    --color-primary: #8B5E3C; /* Cokelat hangat */
+    --color-secondary: #D4AF37; /* Emas (atau #EAAA8D untuk peach) */
+    --color-background: #FDFBF5; /* Krem sangat muda */
+    --color-text: #5D4037; /* Teks cokelat tua */
+    --color-headings: #4E342E; /* Judul cokelat paling tua */
+    --color-white: #ffffff;
+    --color-border: #E0DCCC;
+
+    /* Warna khusus untuk Hero */
+    --hero-bg-color: #6a3e23; /* Cokelat tua dari contoh */
+    --hero-text-color: #FDFBF5; /* Teks krem di hero */
+    --hero-frame-color: #FDFBF5; /* Warna frame foto */
+    
+    /* Ornamen (SVG Data URI - tidak perlu diubah) */
+    --ornament-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100,0 C50,5 5,50 0,100 L0,80 C30,50 45,30 100,0 Z' fill='rgba(253, 251, 245, 0.15)' /%3E%3C/svg%3E");
+
+    /* Tipografi */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* Transisi */
+    --transition-base: all 300ms ease-in-out;
+    --transition-anim: transform 700ms cubic-bezier(.22,.9,.45,1), opacity 600ms ease;
+}
+
+/* 2. Reset Dasar dan Body */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    overflow-x: hidden;
+}
+
+/* 3. Utilitas dan Tipografi */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-headings);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+}
+
+.section {
+    padding: 5rem 0;
+}
+
+.alt-bg {
+    background-color: var(--color-white);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-weight: 500;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: var(--transition-base);
+    border: 2px solid var(--color-primary);
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.cta-button.alt {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+.cta-button.alt:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 4. Navigasi */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: #6a3e23;
+    padding: 1rem 0;
+    z-index: 1000;
+    transition: background-color 300ms ease, padding 300ms ease, box-shadow 300ms ease;
+}
+
+.navbar.sticky {
+    background-color: var(--color-white);
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* Teks navbar saat di hero */
+.navbar:not(.sticky) .nav-brand,
+.navbar:not(.sticky) .nav-links a {
+    color: var(--hero-text-color);
+}
+
+.nav-links a {
+    margin-left: 1.5rem;
+    font-weight: 500;
+    color: var(--color-text);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 300ms ease;
+}
+.navbar:not(.sticky) .nav-links a::after {
+    background-color: var(--color-secondary);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* 5. Hero Section (DIPERBARUI TOTAL) */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 0 4rem 0; /* Padding untuk konten */
+    color: var(--hero-text-color);
+    background-color: var(--hero-bg-color); /* Latar solid cokelat */
+    overflow: hidden; /* Sembunyikan ornamen yg keluar batas */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ornamen Sudut (BARU) */
+.ornament {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background-image: var(--ornament-svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+    opacity: 0.8;
+}
+.ornament.top-left {
+    top: 20px;
+    left: 20px;
+}
+.ornament.top-right {
+    top: 20px;
+    right: 20px;
+    transform: rotate(90deg);
+}
+.ornament.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    transform: rotate(-90deg);
+}
+.ornament.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    transform: rotate(180deg);
+}
+
+/* Wrapper Foto Bentuk Ars (BARU) */
+.hero-image-wrapper {
+    width: 280px;
+    height: 360px;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    /* Ini adalah trik untuk bentuk Ars/Kubah */
+    border-top-left-radius: 140px;  /* Setengah dari width */
+    border-top-right-radius: 140px; /* Setengah dari width */
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    /* Frame foto */
+    box-shadow: 0 0 0 6px var(--hero-frame-color);
+}
+
+.hero-child-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pastikan foto mengisi frame */
+    object-position: center top; /* Fokus di bagian atas foto */
+}
+
+.hero-intro {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading); /* Ubah ke font judul */
+    font-style: italic;
+    font-weight: 700;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--hero-text-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle {
+    font-size: 1rem; /* Sedikit lebih kecil */
+    max-width: 500px; /* Batasi lebar */
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+.hero-parents {
+    font-size: 1.1rem;
+    color: var(--hero-text-color);
+    opacity: 0.9;
+    margin-top: -0.75rem; /* Tarik lebih dekat ke nama */
+    margin-bottom: 2rem;
+}
+
+/* Tombol di Hero */
+.hero .cta-button {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-headings);
+}
+.hero .cta-button:hover {
+    background-color: transparent;
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+
+/* 6. Info Acara */
+/* Teks nama anak di section acara */
+.child-name {
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+.parents-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: -0.5rem;
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.info-card {
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--color-border);
+}
+
+.info-card-icon {
+    margin-bottom: 1rem;
+}
+.info-card-icon svg {
+    color: var(--color-primary);
+}
+
+.info-card-title {
+    font-size: 1.5rem;
+    color: var(--color-headings);
+}
+
+.info-card p {
+    margin-bottom: 0.5rem;
+}
+
+.map-link {
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+/* 7. Timeline */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 2rem auto 0;
+    padding: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background-color: var(--color-border);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    padding: 1rem 2.5rem;
+    position: relative;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+    padding-right: 4rem;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+    padding-left: 4rem;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-white);
+    border: 4px solid var(--color-primary);
+    top: 1.5rem;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd)::after {
+    right: -10px;
+    transform: translateX(50%);
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -10px;
+    transform: translateX(-50%);
+}
+
+.timeline-time {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-content {
+    padding: 1rem 1.5rem;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/* 8. Galeri */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-item {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 9. RSVP Form */
+.rsvp-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--color-white);
+    padding: 2.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background-color: #fdfdfd;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.form-buttons .cta-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.error-message {
+    color: #d9534f;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+.form-group input:invalid.touched + .error-message,
+.form-group select:invalid.touched + .error-message {
+    display: block;
+}
+
+/* 10. Doa & Ucapan */
+.wishes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.wish-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.wish-card-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.wish-card-meta {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+.wish-card-address {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-primary); /* Warna cokelat utama */
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+.wish-card-message {
+    font-style: italic;
+}
+
+#no-wishes {
+    text-align: center;
+    grid-column: 1 / -1;
+    color: #777;
+}
+
+/* 11. Footer */
+.footer {
+    background-color: var(--color-headings);
+    color: var(--color-background);
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.footer-greeting {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-white);
+}
+
+.footer-family {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.footer-share a {
+    color: var(--color-white);
+    margin: 0 0.75rem;
+    font-size: 1.5rem;
+}
+
+.footer-share a:hover {
+    color: var(--color-secondary);
+}
+
+.footer-copyright {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* 12. Modal (Lightbox & RSVP Thank You) */
+.lightbox, .modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+.lightbox[aria-hidden="false"],
+.modal[aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 2.5rem;
+    color: var(--color-white);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: var(--color-white);
+    background: rgba(0,0,0,0.3);
+    border: none;
+    cursor: pointer;
+    padding: 1rem;
+    transition: var(--transition-base);
+}
+.lightbox-nav:hover {
+    background: rgba(0,0,0,0.6);
+}
+
+.lightbox-nav.prev { left: 1rem; }
+.lightbox-nav.next { right: 1rem; }
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: var(--color-white);
+    padding: 2.5rem;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: #aaa;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    color: var(--color-primary);
+    font-size: 2rem;
+}
+
+/* 13. Kontrol Musik */
+.music-toggle {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: var(--transition-base);
+}
+.music-toggle:hover {
+    transform: scale(1.1);
+}
+.music-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+.music-toggle.playing #icon-play { display: none; }
+.music-toggle.playing #icon-pause { display: block; }
+.music-toggle:not(.playing) #icon-play { display: block; }
+.music-toggle:not(.playing) #icon-pause { display: none; }
+
+
+/* 14. Animasi Scroll (IntersectionObserver) */
+.animate {
+    opacity: 0;
+    transition: var(--transition-anim);
+}
+
+.fade-up {
+    transform: translateY(40px);
+}
+
+.slide-left {
+    transform: translateX(40px);
+}
+
+.slide-right {
+    transform: translateX(-40px);
+}
+
+/* Penundaan animasi */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+
+/* Status saat terlihat */
+.animate.is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* Preferensi Pengguna: Kurangi Gerakan */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .animate {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+    .hero {
+        background-attachment: scroll;
+    }
+    .navbar {
+        transition: background-color 300ms ease, padding 300ms ease, box-shadow 300ms ease;
+    }
+    .gallery-item:hover {
+        transform: none;
+    }
+    .cta-button:hover {
+        transform: none;
+    }
+}
+
+/* 15. Responsiveness */
+
+/* Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+    .ornament {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+    html {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 3rem 0;
+    }
+
+    .nav-links {
+        display: none;
+    }
+    .nav-brand {
+        margin: 0 auto;
+    }
+    
+    .hero {
+        padding: 4rem 0 3rem 0;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+    .hero-subtitle, .hero-intro {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    /* Hero Image dan Ornamen di Mobile */
+    .hero-image-wrapper {
+        width: 200px; /* Perkecil foto */
+        height: 260px; /* Perkecil foto */
+        border-top-left-radius: 100px; /* Setengah dari width baru */
+        border-top-right-radius: 100px;
+        margin-bottom: 1.5rem;
+    }
+    .ornament {
+        width: 70px;
+        height: 70px;
+        top: 10px;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+    }
+    .ornament.top-left { top: 10px; left: 10px; }
+    .ornament.top-right { top: 10px; right: 10px; }
+    .ornament.bottom-left { bottom: 10px; left: 10px; }
+    .ornament.bottom-right { bottom: 10px; right: 10px; }
+
+
+    /* Timeline Mobile (Vertikal Penuh) */
+    .timeline::before {
+        left: 20px;
+        transform: none;
+    }
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 4.5rem;
+        padding-right: 0.5rem;
+        text-align: left !important;
+    }
+    .timeline-item::after {
+        left: 20px;
+        transform: translateX(-50%);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1);
+        gap: 0.5rem;
+    }
+
+    .rsvp-form {
+        padding: 1.5rem;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .wishes-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .lightbox-nav {
+        font-size: 1.5rem;
+        padding: 0.5rem;
+    }
+    .lightbox-nav.prev { left: 0.5rem; }
+    .lightbox-nav.next { right: 0.5rem; }
+
+    .music-toggle {
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
